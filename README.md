@@ -1,4 +1,5 @@
 # My Best Friend
+[![Test and Deploy](https://github.com/renatagadelha/my-best-friend/actions/workflows/deploy.yml/badge.svg)](https://github.com/renatagadelha/my-best-friend/actions/workflows/deploy.yml)
 
 A browser-based dog photo card maker originally developed in 2019 as part of a frontend coding challenge that required integrating a third-party API of my choice.
 
@@ -8,16 +9,37 @@ Users can select a dog breed, generate a random photograph, personalize the capt
 
 ![Preview My Best Friend](./screenshots/desktop.png)
 
-## Tech stack
-HTML5 · CSS Grid · Vanilla JavaScript · Classic scripts / IIFE · Fetch API · AbortController · Web Storage · Content Security Policy · Node.js test runner
-
 ## Links
-- [Live Demo](https://demos.renatagadelha.com/my-best-friend/)
+- [Live Demo — GitHub Pages](https://renatagadelha.github.io/my-best-friend/)
 - [Blog Post](https://renatagadelha.com/blog/)
 
-## Run locally
+## Tech Stack
 
-Extract the entire ZIP, open the `public` folder and double-click `index.html`. No local server, installation, terminal, or build is needed. Keep the CSS, JS files and assets alongside the HTML.
+- **Frontend:** HTML5, CSS Grid, Vanilla JavaScript, IIFE
+- **API Integration:** Fetch API, AbortController, Dog CEO API
+- **Persistence:** Web Storage API
+- **Security:** Content Security Policy, input and schema validation
+- **Testing:** Node.js test runner, Python, Playwright, Chromium
+- **CI/CD:** GitHub Actions, GitHub Pages
+
+## Features
+
+- Dynamic dog breed selection using the Dog CEO API.
+- Random dog photo generation.
+- Personalized captions with font and color customization.
+- Full-bleed photo previews using CSS object-fit.
+- Photo error handling with an in-preview retry button.
+- Local card saving, restoration, and deletion.
+- Responsive layout and keyboard-accessible controls.
+- CSS-only heartbeat animation with reduced-motion support.
+- Local HTML execution without a server or build process.
+
+## Run Locally
+
+Clone the repository or download and extract the ZIP file.
+Open the `public` folder and double-click `index.html`.
+
+No local server, package installation, terminal, or build process is required.
 
 An internet connection is still required for the live breed list and photos. The API presently allows credential-free cross-origin requests; an API outage or future CORS policy change may affect local use.
 
@@ -32,7 +54,6 @@ Then open http://localhost:8080/.
 ## Architecture
 
 ```
-public/
 .github/
   workflows/
     deploy.yml        Automated testing and GitHub Pages deployment
@@ -90,6 +111,16 @@ The application uses one namespaced local storage key, `renatagadelha.mybestfrie
 The browser sends ordinary requests for breeds, photos and their resources to Dog CEO. API fetches omit credentials, block redirects and omit referrer information. Photos are third-party image requests; browser privacy settings and the remote service govern their handling. The app does not add analytics.
 
 The saved card exists in the current browser, subject to the browser's storage settings, origin and privacy policies. There is no cross-device sync. Older `mybestfriend` storage is intentionally not migrated or removed. A broken or unavailable photo displays a “Try another photo” button inside the card preview. It requests a fresh random image of the selected breed without losing the name, font or text color. The existing form button “New photo” also remains available. For pages opened with file://, localStorage behavior varies by browser, location and privacy settings. The application handles unavailable storage gracefully; a card saved locally does not automatically transfer to a hosted demo.
+
+## Continuous Integration & Deployment
+
+The project uses GitHub Actions to run automated unit
+tests and deploy the application to GitHub Pages.
+
+Every push to the master branch triggers the pipeline.
+Deployment proceeds only when all unit tests pass.
+
+No build process or runtime dependencies are required.
 
 ## Documentation
 
