@@ -1,1 +1,28 @@
-node_modules
+# macOS
+.DS_Store
+
+# Dependencies
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Test artifacts
+coverage/
+test-results/
+playwright-report/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Editor settings
+.vscode/
+.idea/
+
+# Archives and logs
+*.zip
+*.log

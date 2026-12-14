@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Renata Gadelha">
+  <meta name="description" content="Create a personalized dog photo card. A frontend project built with JavaScript and the Dog CEO API.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://images.dog.ceo; connect-src https://dog.ceo; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta name="theme-color" content="#e8f6fb">
+  <title>My Best Friend | Renata Gadelha</title>
+  <link rel="icon" href="./assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./model.js"></script>
+  <script defer src="./api.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>My Best Friend <span class="heart" aria-hidden="true"></span></h1>
+      <p>Choose a breed, find a photo, and create a card for your best friend.</p>
+    </header>
+
+    <noscript>Enable JavaScript to personalize your card.</noscript>
+
+    <div class="workspace">
+      <section class="controls" aria-labelledby="form-title">
+        <h2 id="form-title">Personalize your card</h2>
+        <form id="dog-form">
+          <div class="field">
+            <label for="breed">Breed</label>
+            <select id="breed" name="breed" required disabled>
+              <option value="">Loading breeds…</option>
+            </select>
+            <button id="retry" class="button secondary" type="button" hidden>Try again</button>
+          </div>
+          <div class="field">
+            <label for="dog-name">Name <span class="optional">(optional)</span></label>
+            <input id="dog-name" name="name" type="text" maxlength="40" placeholder="My Best Friend" autocomplete="off">
+          </div>
+          <div class="design-fields">
+            <div class="field">
+              <label for="font">Font style</label>
+              <select id="font" name="font">
+                <option value="handwritten">Handwritten</option>
+                <option value="classic">Classic</option>
+                <option value="modern">Modern</option>
+                <option value="rounded">Rounded</option>
+                <option value="mono">Monospace</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="color">Text color</label>
+              <select id="color" name="color">
+                <option value="black">Black</option>
+                <option value="blue">Blue</option>
+                <option value="pink">Magenta</option>
+                <option value="green">Green</option>
+                <option value="red">Red</option>
+              </select>
+            </div>
+          </div>
+          <div class="actions">
+            <button id="new-photo" class="button secondary" type="button" disabled>New photo</button>
+            <button id="save" class="button primary" type="submit" disabled>Save card</button>
+          </div>
+        </form>
+        <p class="privacy-note">Your card is saved only in this browser.</p>
+        <p id="status" class="status" role="status" aria-atomic="true" tabindex="-1">Loading breeds…</p>
+      </section>
+
+      <section class="preview" aria-labelledby="preview-title">
+        <h2 id="preview-title" class="visually-hidden">Card preview</h2>
+        <figure class="polaroid" id="card" data-font="handwritten" data-color="black">
+          <div class="photo">
+            <img id="dog-picture" src="./assets/dog-default.svg" alt="Illustration of a dog" width="512" height="512">
+            <p id="photo-status" class="photo-status" hidden>Loading photo…</p>
+            <div id="photo-error" class="photo-error" hidden>
+              <p>Photo unavailable.</p>
+              <button id="photo-retry" class="button primary" type="button">Try another photo</button>
+            </div>
+          </div>
+          <figcaption id="card-name">My Best Friend</figcaption>
+        </figure>
+        <div class="card-meta">
+          <p id="saved-at">No saved card.</p>
+          <button id="remove" class="button delete" type="button" disabled>Delete saved card</button>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <p>Project by Renata Gadelha · Photos: <a href="https://dog.ceo/dog-api/" target="_blank" rel="noopener noreferrer">Dog CEO API</a></p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,198 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #173446;
+  background: #d9f0f8;
+  font-synthesis: none;
+  line-height: 1.5;
+  --ink: #173446;
+  --primary: #20536a;
+  --border: #9bb5c1;
+  --paper: #fffdf7;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(to top, rgb(224 243 227 / 85%) 0, rgb(224 243 227 / 72%) 175px, transparent 200px),
+    url("./assets/grass.png") center bottom / auto 175px repeat-x,
+    linear-gradient(160deg, rgb(239 250 252 / 85%), rgb(183 225 239 / 70%)),
+    url("./assets/cardboard.png") repeat,
+    #d9f0f8;
+}
+[hidden] { display: none !important; }
+.container { max-width: 1080px; padding: 3rem 2rem 2rem; margin: auto; }
+.header { text-align: center; margin: 0 auto 2.4rem; max-width: 640px; }
+h1, h2, p, figure { margin: 0; }
+h1 {
+  font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", Georgia, serif;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 800;
+  line-height: 1.13;
+  letter-spacing: -.045em;
+  margin-bottom: .65rem;
+}
+/* Original double heartbeat: two pulses per second. CSS-only heart shape. */
+.heart {
+  display: inline-block;
+  position: relative;
+  width: .84em;
+  height: .66em;
+  vertical-align: -.12em;
+  transform-origin: center;
+  animation: heartbeat 1s infinite;
+}
+.heart::before, .heart::after {
+  position: absolute;
+  content: "";
+  top: 0;
+  left: .39em;
+  width: .39em;
+  height: .625em;
+  background: #c2474b;
+  border-radius: .39em .39em 0 0;
+  transform: rotate(-45deg);
+  transform-origin: 0 100%;
+}
+.heart::after {
+  left: 0;
+  transform: rotate(45deg);
+  transform-origin: 100% 100%;
+}
+@keyframes heartbeat {
+  0%, 40%, 80%, 100% { transform: scale(.75); }
+  20%, 60% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heart { animation: none; transform: scale(.75); }
+}
+.header p { font-size: 1rem; color: #385b6d; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 3.5rem; }
+.controls {
+  background: #fffdf8;
+  border: 1px solid #bdd1d9;
+  border-radius: 1.25rem;
+  box-shadow: 0 16px 45px #315c681a;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+.controls h2 { font-size: 1.3rem; line-height: 1.25; margin-bottom: 1.4rem; }
+.field { margin-bottom: 1rem; min-width: 0; }
+label { display: block; font-size: .9rem; font-weight: 650; margin-bottom: .375rem; }
+.optional { font-weight: 400; color: #536775; }
+input, select, button { font: inherit; }
+input, select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  color: var(--ink);
+  background-color: white;
+  border: 1px solid var(--border);
+  border-radius: .6rem;
+  padding: .65rem .7rem;
+}
+input::placeholder { color: #63757d; }
+.design-fields { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.actions { display: flex; gap: .6rem; flex-wrap: wrap; }
+.actions .button { flex: 1 1 125px; }
+.button {
+  min-height: 44px;
+  border-radius: .65rem;
+  border: 1px solid transparent;
+  padding: .65rem .9rem;
+  cursor: pointer;
+  font-weight: 650;
+  text-align: center;
+}
+.primary { background: var(--primary); color: #fff; }
+.primary:not(:disabled):hover { background: #153f52; }
+.secondary { background: #fff; color: var(--primary); border-color: #759cad; }
+.secondary:not(:disabled):hover { background: #edf7fb; }
+.delete { background: #fff; border: 1px solid #c6a7a7; color: #9b262b; }
+.delete:not(:disabled):hover { background: #fff1ee; }
+.button:disabled, select:disabled { cursor: not-allowed; color: #66737a; background: #eef0ef; border-color: #c6cdce; }
+:focus-visible { outline: 3px solid #095f98; outline-offset: 3px; }
+#retry { margin-top: .5rem; width: 100%; }
+.privacy-note { color: #526573; font-size: .81rem; margin-top: .9rem; }
+.status { font-size: .88rem; color: #385b6d; min-height: 2.8em; margin-top: .8rem; overflow-wrap: anywhere; }
+.status[data-kind="error"] { color: #9b262b; }
+.status[data-kind="success"] { color: #19613e; }
+.preview { min-width: 0; padding: 0 .75rem; display: grid; place-items: center; }
+.polaroid {
+  width: min(100%, 420px);
+  padding: 1rem 1rem .75rem;
+  background: var(--paper);
+  border: 1px solid #e1ded2;
+  box-shadow: 0 13px 28px #1e49563d, 0 2px 4px #1e495620;
+  transform: rotate(3deg);
+}
+/* Keep the square photo area independent of the image's intrinsic dimensions. */
+.photo {
+  aspect-ratio: 1;
+  background: #e8e4d9;
+  position: relative;
+  overflow: hidden;
+}
+#dog-picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+/* Only the initial illustration uses contain; photographs always fill the frame. */
+#dog-picture[data-photo="placeholder"] {
+  inset: 19%;
+  width: 62%;
+  height: 62%;
+  object-fit: contain;
+}
+.photo-error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: .85rem;
+  padding: 1.25rem;
+  background: #f4f1e8;
+  text-align: center;
+}
+.photo-error p { color: #526573; font-weight: 600; }
+.photo-error .button { max-width: 100%; white-space: normal; }
+.photo-status {
+  position: absolute;
+  bottom: .8rem;
+  left: .8rem;
+  right: .8rem;
+  text-align: center;
+  padding: .5rem;
+  border-radius: .5rem;
+  background: #fff;
+  font-size: .9rem;
+}
+#card-name { min-height: 70px; display: grid; place-items: center; padding: 1rem .4rem .5rem; line-height: 1.2; font-size: clamp(1.45rem, 4vw, 2.1rem); text-align: center; overflow-wrap: anywhere; color: #202a2f; }
+[data-font="handwritten"] #card-name { font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; }
+[data-font="classic"] #card-name { font-family: Georgia, "Times New Roman", serif; }
+[data-font="modern"] #card-name { font-family: system-ui, sans-serif; }
+[data-font="rounded"] #card-name { font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; font-weight: 700; }
+[data-font="mono"] #card-name { font-family: "Courier New", monospace; }
+[data-color="blue"] #card-name { color: #124f9d; }
+[data-color="pink"] #card-name { color: #a1297b; }
+[data-color="green"] #card-name { color: #28673f; }
+[data-color="red"] #card-name { color: #a42b2b; }
+.card-meta { margin-top: 1.8rem; text-align: center; }
+#saved-at { font-size: .88rem; color: #28495b; margin-bottom: .65rem; }
+.footer { margin-top: 3rem; text-align: center; font-size: .83rem; color: #17404c; }
+.footer p { display: inline-block; background: #f7fbfa; border-radius: .5rem; padding: .4rem .7rem; }
+.footer a { color: #20536a; text-underline-offset: .15em; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (max-width: 760px) {
+  .container { padding: 2rem 1rem 1.5rem; }
+  .workspace { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .preview { padding: 0 .25rem; }
+  .polaroid { transform: none; }
+}
+@media (max-width: 390px) { .design-fields { grid-template-columns: 1fr; gap: 0; } }
